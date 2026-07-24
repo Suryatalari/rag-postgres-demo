@@ -1,0 +1,30 @@
+Retrieval-Augmented Generation (RAG) is a technique that combines a large
+language model with an external knowledge source. Instead of relying only on
+what the model learned during training, a RAG system retrieves relevant
+documents at query time and passes them to the model as context. This grounds
+the model's answer in real data and dramatically reduces hallucination.
+
+A RAG pipeline has two paths. The write path, called ingestion, takes source
+documents, splits them into overlapping chunks, converts each chunk into an
+embedding vector, and stores those vectors in a database. The read path takes a
+user's question, embeds it, finds the most similar chunks using vector
+similarity search, and injects those chunks into the prompt sent to the language
+model.
+
+pgvector is a PostgreSQL extension that adds a vector data type and similarity
+search operators. It lets you store embeddings directly alongside your relational
+data and query them with familiar SQL. The cosine distance operator, written as
+the angle-bracket-equals symbol, ranks rows by how close their embedding is to a
+query vector. For larger datasets, an IVFFlat or HNSW index provides fast
+approximate nearest-neighbour search.
+
+Embeddings are numerical representations of text where semantically similar
+pieces of text produce vectors that are close together in high-dimensional space.
+OpenAI's text-embedding-3-small model produces 1536-dimensional vectors. Because
+similar meaning maps to nearby vectors, vector search can find relevant passages
+even when they do not share the exact keywords of the question.
+
+Chunking strategy matters. If chunks are too large, retrieval returns irrelevant
+text and wastes the model's context window. If chunks are too small, a single
+fact can be split across boundaries. Overlapping chunks mitigate this by
+repeating a little context at the edges so no fact is lost between two chunks.

@@ -1,0 +1,42 @@
+{
+  "name": "rag-postgres-demo",
+  "version": "1.0.0",
+  "description": "Retrieval-Augmented Generation (RAG) over PostgreSQL + pgvector, in TypeScript. A reference implementation demonstrating embeddings, vector search, and LLM-grounded answers.",
+  "main": "dist/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/cli.js",
+    "dev": "ts-node src/cli.ts",
+    "ingest": "ts-node src/cli.ts ingest",
+    "ask": "ts-node src/cli.ts ask",
+    "migrate": "ts-node src/migrate.ts",
+    "test": "jest --coverage",
+    "lint": "tsc --noEmit"
+  },
+  "keywords": [
+    "rag",
+    "pgvector",
+    "postgres",
+    "embeddings",
+    "llm",
+    "typescript",
+    "openai"
+  ],
+  "author": "Surya Teja Talari",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "openai": "^4.67.3",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.13",
+    "@types/node": "^22.7.5",
+    "@types/pg": "^8.11.10",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.2.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.6.3"
+  }
+}
